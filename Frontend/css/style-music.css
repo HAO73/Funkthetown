@@ -252,8 +252,9 @@ article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, 
 .container2{
 	position: relative;
 	width: min(1240px, calc(100vw - 32px));
-	min-height: calc(100dvh - 140px - 5rem);
-	margin: 140px auto 5rem;
+	/* remonté de 2rem au total (140px → 140px - 2rem) */
+	min-height: calc(100dvh - (140px - 2rem) - 5rem);
+	margin: calc(140px - 2rem) auto 5rem;
 }
 
 .reseau {
@@ -275,7 +276,7 @@ article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, 
 
 .noeud {
 	position: absolute;
-	width: 230px;
+	width: 276px;
 	z-index: 3;
 	transform: none;
 }
@@ -300,7 +301,7 @@ article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, 
 
 .noeud img {
 	width: 100%;
-	height: 149px;
+	height: 179px;
 	object-fit: cover;
 	opacity: 1;
 	display: block;
@@ -315,23 +316,120 @@ article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, 
 }
 
 .n2 img {
-	height: 230px;
+	height: 276px;
 }
 
 .noeud span {
 	display: block;
 	text-align: center;
-	margin-top: 10px;
+	margin-top: 14px;
+	font-size: 24px;
+	font-weight: bold;
+	letter-spacing: 1px;
+	line-height: 1.15;
+	font-family: 'Arial Rounded MT Bold Regular', Arial, sans-serif;
+	color: #3584ff;
+	text-shadow: none;
+}
+
+.noeud span small {
+	display: block;
+	margin-top: 6px;
 	font-size: 15px;
 	font-weight: bold;
-	letter-spacing: 0.3px;
-	font-family: 'Arial Rounded MT Bold Regular', Arial, sans-serif;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: #fff;
+	text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
 }
+
+/* Em Tro : nom en blanc, rôle en noir ; même taille que Weather
+   pour que les deux légendes soient alignées ligne à ligne */
+.n2 span {
+	color: #fff;
+	font-weight: 900;
+	/* contour noir : tracé derrière la lettre (paint-order)
+	   pour garder le blanc bien plein */
+	-webkit-text-stroke: 3px #000;
+	paint-order: stroke fill;
+}
+
+.n2 span small {
+	color: #000;
+	text-shadow: none;
+	font-weight: 900;
+	-webkit-text-stroke: 0.5px currentColor;
+}
+
+/* DJ Flo & Marw : même procédé que Em Tro / Weather :
+   nom blanc à contour noir, rôle en noir */
+.n3 span,
+.n4 span {
+	color: #fff;
+	font-weight: 900;
+	-webkit-text-stroke: 3px #000;
+	paint-order: stroke fill;
+}
+
+/* Rôles en noir (les 4 créatifs) : contour blanc tracé derrière la lettre */
+.reseau .noeud span small {
+	-webkit-text-stroke: 2.5px #fff;
+	paint-order: stroke fill;
+}
+
+.n3 span small,
+.n4 span small {
+	color: #000;
+	text-shadow: none;
+	font-weight: 900;
+	-webkit-text-stroke: 0.5px currentColor;
+}
+
+/* Weather : nom en blanc, légende centrée sous le rond violet du logo
+   (centre du rond à ~60.8 % de la largeur de l'image) */
+.noeud.n2 span,
+.noeud.n5 span {
+	font-size: 30px;
+}
+
+.noeud.n2 span small,
+.noeud.n5 span small {
+	font-size: 19px;
+}
+
+/* Weather : un peu plus grand que Em Tro */
+.noeud.n5 span {
+	font-size: 34px;
+}
+
+.noeud.n5 span small {
+	font-size: 22px;
+}
+
+.n5 span {
+	color: #fff;
+	font-weight: 900;
+	/* contour noir tracé derrière la lettre, comme Em Tro */
+	-webkit-text-stroke: 3px #000;
+	paint-order: stroke fill;
+	position: relative;
+	left: 10.8%;
+	white-space: nowrap;
+}
+
+/* Weather : rôle « Ensemble » en noir */
+.n5 span small {
+	color: #000;
+	text-shadow: none;
+	font-weight: 900;
+	-webkit-text-stroke: 0.5px currentColor;
+}
+
 
 .n2 {
 	left: 74%;
 	top: 30%;
-	width: 284px;
+	width: 341px;
 	transform: translate(-50%, -50%);
 }
 
@@ -344,15 +442,50 @@ article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, 
 .n4 {
 	left: 74%;
 	top: 72%;
-	width: 284px;
+	width: 341px;
 	transform: translate(-50%, -50%);
 }
 
 .n5 {
 	left: 26%;
 	top: 30%;
-	width: 284px;
+	width: 341px;
 	transform: translate(-50%, -50%);
+}
+
+/* Em Tro & Weather : légende posée dans l'espace transparent du logo,
+   juste sous la partie dessinée, et sur la même ligne pour les deux.
+   - Em Tro (170x170, contain) : dessin jusqu'à 72.4 % de la hauteur
+   - Weather (carré, cover) : bas du dessin = 50 % hauteur + 13.4 % largeur */
+@media screen and (min-width: 601px) {
+	.n2 a,
+	.n5 a {
+		position: relative;
+	}
+
+	.reseau .n2 span,
+	.reseau .n5 span {
+		position: absolute;
+		left: 0;
+		right: 0;
+		margin: 0;
+	}
+
+	.reseau .n2 span {
+		top: calc(72.4% + 6px);
+	}
+
+	.reseau .n5 span {
+		left: 10.8%;
+		right: -10.8%;
+		top: 50%;
+		margin-top: calc(13.4% + 6px);
+	}
+
+	/* décale légèrement Weather pour aligner les deux légendes */
+	.n5 {
+		transform: translate(-50%, calc(-50% + 16px));
+	}
 }
 
 .n2 img { animation-delay: 220ms; }
@@ -422,6 +555,43 @@ article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, 
 		width: min(220px, 48vw);
 	}
 
+	/* téléphone : pas de place pour +20 %, on garde les tailles d'avant */
+	.noeud img {
+		height: 149px;
+	}
+
+	.n2 img {
+		height: 230px;
+	}
+
+	.noeud span {
+		margin-top: 10px;
+		font-size: 19px;
+	}
+
+	.noeud span small {
+		font-size: 12px;
+		letter-spacing: 1.5px;
+	}
+
+	.noeud.n2 span,
+	.noeud.n5 span {
+		font-size: 23px;
+	}
+
+	.noeud.n2 span small,
+	.noeud.n5 span small {
+		font-size: 15px;
+	}
+
+	.noeud.n5 span {
+		font-size: 26px;
+	}
+
+	.noeud.n5 span small {
+		font-size: 17px;
+	}
+
 
 }
 
@@ -441,26 +611,53 @@ article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, 
 	}
 
 	.noeud {
-		width: clamp(132px, 17vw, 178px);
+		width: clamp(158px, 20.4vw, 214px);
 	}
 
 	.n2,
 	.n4,
 	.n5 {
-		width: clamp(150px, 20vw, 206px);
+		width: clamp(180px, 24vw, 247px);
 	}
 
 	.noeud img {
-		height: 108px;
+		height: 130px;
 		border-radius: 12px;
 	}
 
 	.n2 img {
-		height: 150px;
+		height: 180px;
+	}
+
+	.n5 {
+		transform: translate(-50%, calc(-50% + 11px));
 	}
 
 	.noeud span {
 		margin-top: 8px;
-		font-size: 12px;
+		font-size: 17px;
+	}
+
+	.noeud span small {
+		font-size: 11px;
+		margin-top: 3px;
+	}
+
+	.noeud.n2 span,
+	.noeud.n5 span {
+		font-size: 21px;
+	}
+
+	.noeud.n2 span small,
+	.noeud.n5 span small {
+		font-size: 14px;
+	}
+
+	.noeud.n5 span {
+		font-size: 24px;
+	}
+
+	.noeud.n5 span small {
+		font-size: 16px;
 	}
 }

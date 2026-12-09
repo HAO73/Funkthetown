@@ -31,7 +31,7 @@
 </head>
 
 <body data-nav-active="music">
-	<audio id="musicAmbientAudio" preload="auto">
+	<audio id="musicAmbientAudio" preload="auto" autoplay playsinline>
 		<source src="Audio/Marw/Opentimes.wav" type="audio/wav" />
 	</audio>
 		
@@ -44,25 +44,28 @@
 			<div class="noeud n2">
 				<a href="https://emtro.funkthetown.net" target="_blank" rel="noreferrer">
 					<img src="images/em-tro8LOvi-2.png" alt="Em Tro" />
+					<span>Em Tro<small>DJ &amp; Producteur</small></span>
 				</a>
 			</div>
 
 			<div class="noeud n3">
 				<a href="https://djflo.funkthetown.net" target="_blank" rel="noreferrer">
 					<img src="images/lOGO_Avatar_DjFlo_3.jpg" alt="DJ Flo" />
+					<span>DJ Flo<small>DJ</small></span>
 				</a>
 			</div>
 
 			<div class="noeud n4">
 				<a href="https://marw.funkthetown.net" target="_blank" rel="noreferrer">
 					<img src="images/Marw/KIF_3081(rework2).jpg" alt="Marw" />
-					<span>Marw</span>
+					<span>Marw<small>DJ &amp; Producteur</small></span>
 				</a>
 			</div>
 
 			<div class="noeud n5">
 				<a href="https://weather.funkthetown.net" target="_blank" rel="noreferrer">
 					<img src="images/WEATHER_LOGO_redo.png" alt="Weather" />
+					<span>Weather<small>Ensemble</small></span>
 				</a>
 			</div>
 		</div>
@@ -75,42 +78,56 @@
 <script>
 (function () {
 	var musicAmbientAudio = document.getElementById("musicAmbientAudio");
-	var hasStarted = false;
+	var isPlaying = false;
+	var interactionEvents = ["pointerdown", "pointerup", "mousedown", "touchend", "click", "keydown"];
 
 	if (!musicAmbientAudio) {
 		return;
 	}
 
 	function cleanupFallbackListeners() {
-		document.removeEventListener("click", handleFirstInteraction, true);
-		document.removeEventListener("touchstart", handleFirstInteraction, true);
-		document.removeEventListener("pointerdown", handleFirstInteraction, true);
-		document.removeEventListener("keydown", handleFirstInteraction, true);
-	}
-
-	function startAudio() {
-		if (hasStarted) {
-			return;
-		}
-
-		hasStarted = true;
-		musicAmbientAudio.currentTime = 0;
-		musicAmbientAudio.play().then(function () {
-			cleanupFallbackListeners();
-		}).catch(function () {
-			hasStarted = false;
+		interactionEvents.forEach(function (evt) {
+			document.removeEventListener(evt, startAudio, true);
 		});
 	}
 
-	function handleFirstInteraction() {
-		startAudio();
+	// Tente de lancer la lecture ; si le navigateur bloque l'autoplay,
+	// on réessaie à la première interaction de l'utilisateur.
+	function startAudio() {
+		if (isPlaying) {
+			return;
+		}
+
+		var playPromise = musicAmbientAudio.play();
+		if (playPromise && typeof playPromise.then === "function") {
+			playPromise.then(function () {
+				isPlaying = true;
+				cleanupFallbackListeners();
+			}).catch(function () {
+				isPlaying = false;
+			});
+		}
 	}
 
-	document.addEventListener("click", handleFirstInteraction, true);
-	document.addEventListener("touchstart", handleFirstInteraction, true);
-	document.addEventListener("pointerdown", handleFirstInteraction, true);
-	document.addEventListener("keydown", handleFirstInteraction, true);
-	window.addEventListener("load", startAudio, { once: true });
+	interactionEvents.forEach(function (evt) {
+		document.addEventListener(evt, startAudio, true);
+	});
+
+	musicAmbientAudio.addEventListener("pause", function () { isPlaying = false; });
+
+	// Lancement immédiat à l'affichage, puis dès que le son est prêt.
+	startAudio();
+	musicAmbientAudio.addEventListener("canplay", startAudio, { once: true });
+	document.addEventListener("DOMContentLoaded", startAudio, { once: true });
+
+	// Retour sur la page via le bouton "précédent" (cache du navigateur).
+	window.addEventListener("pageshow", function (e) {
+		if (e.persisted) {
+			musicAmbientAudio.currentTime = 0;
+			isPlaying = false;
+			startAudio();
+		}
+	});
 })();
 </script>
 
